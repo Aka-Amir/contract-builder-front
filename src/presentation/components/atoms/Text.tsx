@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 type TextProps = {
-  as?: 'p' | 'span' | 'h1' | 'h2' | 'h3'
+  as?: 'p' | 'span' | 'h1' | 'h2' | 'h3' | 'h4'
   tone?: 'default' | 'muted' | 'danger'
   children: ReactNode
   className?: string
