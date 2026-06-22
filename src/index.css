@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-bg: #f8f9fc;
+  --color-bg: #faf8ff;
   --color-surface: #ffffff;
-  --color-surface-muted: #f1f3f9;
-  --color-border: #e2e8f0;
-  --color-text: #1e293b;
-  --color-text-muted: #64748b;
+  --color-surface-muted: #f3f0fa;
+  --color-border: #e8e2f2;
+  --color-text: #1e1b2e;
+  --color-text-muted: #5c5670;
   --color-primary: #8b3dff;
   --color-primary-hover: #7c2ef0;
   --color-accent: #00c4cc;
@@ -17,7 +19,84 @@
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --shadow-panel: 0 1px 3px rgb(15 23 42 / 0.08), 0 8px 24px rgb(15 23 42 / 0.06);
-  --font-sans: "Inter", system-ui, sans-serif;
+  --shadow-search: 0 2px 8px rgb(139 61 255 / 0.1), 0 16px 40px rgb(139 61 255 / 0.08);
+  --shadow-lift: 0 8px 24px rgb(139 61 255 / 0.12);
+  --color-hero-from: #ebe2ff;
+  --color-hero-via: #f4efff;
+  --color-hero-to: #faf8ff;
+  --font-sans: "Vazirmatn", system-ui, sans-serif;
+  --animate-fade-in-up: fade-in-up 0.5s ease-out both;
+  --animate-fade-in: fade-in 0.4s ease-out both;
+  --animate-hero-drift: hero-drift 8s ease-in-out infinite;
+  --animate-sparkle: sparkle 3s ease-in-out infinite;
+  --animate-icon-float: icon-float 4s ease-in-out infinite;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(-8px, 6px) scale(1.04);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes icon-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 body {
@@ -26,4 +105,31 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out;
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-bg: #0e0c14;
+  --color-surface: #171522;
+  --color-surface-muted: #221f30;
+  --color-border: #2f2b40;
+  --color-text: #f3f0fa;
+  --color-text-muted: #a8a3b8;
+  --color-primary: #9d5cff;
+  --color-primary-hover: #b07aff;
+  --color-accent: #1ddde4;
+  --color-hero-from: #1a1330;
+  --color-hero-via: #130f1f;
+  --color-hero-to: #0e0c14;
+  --shadow-panel: 0 1px 3px rgb(0 0 0 / 0.35), 0 8px 24px rgb(0 0 0 / 0.25);
+  --shadow-search: 0 2px 8px rgb(139 61 255 / 0.18), 0 16px 40px rgb(0 0 0 / 0.3);
+  --shadow-lift: 0 8px 24px rgb(139 61 255 / 0.22);
 }

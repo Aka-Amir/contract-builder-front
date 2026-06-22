@@ -4,6 +4,7 @@ import { RouterProvider } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 import type { ReactNode } from 'react'
 import { queryClient } from '@/app/query-client'
+import { ThemeProvider } from '@/app/providers/ThemeProvider'
 import { router } from '@/app/router'
 import { env } from '@/shared/config/env'
 
@@ -14,19 +15,23 @@ type AppProvidersProps = {
 export function AppProviders({ children }: AppProvidersProps) {
   if (children) {
     return (
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      <ThemeProvider>
+        <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      </ThemeProvider>
     )
   }
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-      {env.isDev ? (
-        <>
-          <TanStackRouterDevtools router={router} position="bottom-right" />
-          <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
-        </>
-      ) : null}
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+        {env.isDev ? (
+          <>
+            <TanStackRouterDevtools router={router} position="bottom-right" />
+            <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-left" />
+          </>
+        ) : null}
+      </QueryClientProvider>
+    </ThemeProvider>
   )
 }
