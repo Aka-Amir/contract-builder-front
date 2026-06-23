@@ -1,8 +1,13 @@
 import { Moon, Sun } from 'lucide-react'
 import { IconButton } from '@/presentation/components/molecules/IconButton'
 import { useTheme } from '@/presentation/hooks/use-theme'
+import { cn } from '@/shared/utils/cn'
 
-export function ThemeToggle() {
+type ThemeToggleProps = {
+  className?: string
+}
+
+export function ThemeToggle({ className = '' }: ThemeToggleProps) {
   const { theme, toggleTheme } = useTheme()
   const isDark = theme === 'dark'
 
@@ -12,7 +17,10 @@ export function ThemeToggle() {
       label={isDark ? 'فعال‌سازی حالت روشن' : 'فعال‌سازی حالت تاریک'}
       iconSize={18}
       onClick={toggleTheme}
-      className="fixed top-4 left-4 z-50 h-10 w-10 border border-border bg-surface shadow-panel hover:bg-surface-muted"
+      className={cn(
+        'h-9 w-9 border border-border bg-surface hover:bg-surface-muted',
+        className,
+      )}
     />
   )
 }
